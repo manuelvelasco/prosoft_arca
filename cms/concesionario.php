@@ -96,7 +96,7 @@
             $instagram = sanitiza($conexion, filter_input(INPUT_POST, "instagram"));
             $tiktok = sanitiza($conexion, filter_input(INPUT_POST, "tiktok"));
             $youtube = sanitiza($conexion, filter_input(INPUT_POST, "youtube"));
-
+            $consecutivoDelegacionVirtual = sanitiza($conexion, filter_input(INPUT_POST, "consecutivoDelegacionVirtual"));
 
             // Parametros enviados por origen
 
@@ -252,6 +252,7 @@
                                 . ", instagram"
                                 . ", tiktok"
                                 . ", youtube"
+                                . ", consecutivoDelegacionVirtual"
                             . ") VALUES ("
                                 . $habilitado
                                 . ", '" . $intelimotor_apiKey . "'"
@@ -277,6 +278,7 @@
                                 . ", '" . $instagram . "'"
                                 . ", '" . $tiktok . "'"
                                 . ", '" . $youtube . "'"
+                                . ", " . $consecutivoDelegacionVirtual
                             . ")");
 
                         $concesionario_BD = consulta($conexion, "SELECT * FROM concesionario WHERE rfc = '" . $rfc . "'");
@@ -314,6 +316,7 @@
                             $instagram = $concesionario["instagram"];
                             $tiktok = $concesionario["tiktok"];
                             $youtube = $concesionario["youtube"];
+                            $consecutivoDelegacionVirtual = $concesionario["consecutivoDelegacionVirtual"];
 
                             $mensaje = "ok - La agencia ha sido registrada.";
 
@@ -323,6 +326,62 @@
                         
                         // Es actualizacion
 
+                        
+                        
+                        
+                        
+                        
+                        
+/*
+                        $consecutivoDelegacionVirtual_actual = obtenResultado(consulta($conexion, "SELECT consecutivoDelegacionVirtual FROM concesionario WHERE id = " . $id))["consecutivoDelegacionVirtual"];
+                        $tramites_BD = consulta($conexion, "SELECT folioARCA FROM tramite WHERE idConcesionario = " . $id . " ORDER BY folioARCA DESC");
+                        
+                        
+                        "A" . $concesionario_numeroSocio . date("dmy") . str_pad($concesionario_consecutivoDelegacionVirtual, 4, "0", STR_PAD_LEFT)
+
+                                
+                                
+                                
+                        if ($consecutivoDelegacionVirtual < $consecutivoDelegacionVirtual_actual) {
+                            $mensaje = "No hemos podido registrar al concesionario, por favor revíse su información e intente de nuevo.";
+                        } else {
+                        }
+*/
+                        
+                        
+                        
+/*                        
+echo "<br /><br /><br />";
+echo "UPDATE concesionario SET"
+                                . " habilitado = " . $habilitado
+                                . ", intelimotor_apiKey = '" . $intelimotor_apiKey . "'"
+                                . ", intelimotor_apiSecret = '" . $intelimotor_apiSecret . "'"
+                                . ", numeroSocio = " . (estaVacio($numeroSocio) ? "NULL" : "'" . $numeroSocio . "'")
+                                . ", razonSocial = '" . $razonSocial . "'"
+                                . ", rfc = '" . $rfc . "'"
+                                . ", nombreComercial = '" . $nombreComercial . "'"
+                                . ", resumen = '" . $resumen . "'"
+                                . ", descripcion = '" . $descripcion . "'"
+                                . ", calle = '" . $calle . "'"
+                                . ", numeroExterior = '" . $numeroExterior . "'"
+                                . ", numeroInterior = '" . $numeroInterior . "'"
+                                . ", colonia = '" . $colonia . "'"
+                                . ", municipio = '" . $municipio . "'"
+                                . ", referenciasDomicilio = '" . $referenciasDomicilio . "'"
+                                . ", horario = '" . $horario . "'"
+                                . ", sitioWeb = '" . $sitioWeb . "'"
+                                . ", facebook = '" . $facebook . "'"
+                                . ", telefono = '" . $telefono . "'"
+                                . ", correoElectronico = '" . $correoElectronico . "'"
+                                . ", whatsapp = '" . $whatsapp . "'"
+                                . ", instagram = '" . $instagram . "'"
+                                . ", tiktok = '" . $tiktok . "'"
+                                . ", youtube = '" . $youtube . "'"
+                                . ", consecutivoDelegacionVirtual = " . $consecutivoDelegacionVirtual
+                            . " WHERE id = " . $id;
+echo "<br /><br /><br />";
+*/
+                        
                         consulta($conexion, "UPDATE concesionario SET"
                                 . " habilitado = " . $habilitado
                                 . ", intelimotor_apiKey = '" . $intelimotor_apiKey . "'"
@@ -348,6 +407,7 @@
                                 . ", instagram = '" . $instagram . "'"
                                 . ", tiktok = '" . $tiktok . "'"
                                 . ", youtube = '" . $youtube . "'"
+                                . ", consecutivoDelegacionVirtual = " . $consecutivoDelegacionVirtual
                             . " WHERE id = " . $id);
 
                         $concesionario_BD = consulta($conexion, "SELECT * FROM concesionario WHERE id = " . $id);
@@ -380,6 +440,7 @@
                         $instagram = $concesionario["instagram"];
                         $tiktok = $concesionario["tiktok"];
                         $youtube = $concesionario["youtube"];
+                        $consecutivoDelegacionVirtual = $concesionario["consecutivoDelegacionVirtual"];
 
                         $mensaje = "ok - Los cambios han sido guardados";
 
@@ -503,6 +564,7 @@ if(move_uploaded_file($archivo["tmp_name"], $archivoDestino)) {
                     $instagram = $concesionario["instagram"];
                     $tiktok = $concesionario["tiktok"];
                     $youtube = $concesionario["youtube"];
+                    $consecutivoDelegacionVirtual = $concesionario["consecutivoDelegacionVirtual"];
 
                     registraEvento("CMS : Consulta de concesionario | id = " . $id);
                 } else {
@@ -533,7 +595,7 @@ if(move_uploaded_file($archivo["tmp_name"], $archivoDestino)) {
                     $instagram = "";
                     $tiktok = "";
                     $youtube = "";
-
+                    $consecutivoDelegacionVirtual = 1;
                 }
             }
 
@@ -599,8 +661,8 @@ if(move_uploaded_file($archivo["tmp_name"], $archivoDestino)) {
                                         -->
                                     </div>
                                 </div>
-                                <form autocomplete="off" enctype="multipart/form-data" id="formulario" method="post" >
 
+                                <form autocomplete="off" enctype="multipart/form-data" id="formulario" method="post" >
                                     <input id="campo_esSubmit" name="esSubmit" type="hidden" value="1" />
 
                                     <div class="alert" id="contenedor_mensaje">
@@ -635,10 +697,15 @@ if(move_uploaded_file($archivo["tmp_name"], $archivoDestino)) {
                                                                     <div class="row mb-12">
                                                                         <label class="form-label col-md-4" for="campo_habilitado">Publicado</label>
                                                                         <div class="col-md-8">
-                                                                            <div class="material-switch">
-                                                                                <input <?php echo $habilitado == 1 ? "checked" : "" ?> id="campo_habilitado" name="habilitado" type="checkbox" />
-                                                                                <label class="label-info" for="campo_habilitado"></label>
-                                                                            </div>
+                                                                            <?php if ($esUsuarioMaster || $esUsuarioAdministrador) { ?>
+                                                                                <div class="material-switch">
+                                                                                    <input <?php echo $habilitado == 1 ? "checked" : "" ?> id="campo_habilitado" name="habilitado" type="checkbox" />
+                                                                                    <label class="label-info" for="campo_habilitado"></label>
+                                                                                </div>
+                                                                            <?php } else { ?>
+                                                                                <input id="campo_habilitado" name="habilitado" type="hidden" value="<?php echo $habilitado ?>" />
+                                                                                <?php echo $habilitado == 1 ? "Si" : "No" ?>
+                                                                            <?php } ?>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -664,7 +731,7 @@ if(move_uploaded_file($archivo["tmp_name"], $archivoDestino)) {
                                                                     <div class="row mb-12">
                                                                         <label class="form-label col-md-4" for="campo_intelimotor_apiKey">Token de integración con Intelimotor (Apikey)</label>
                                                                         <div class="col-md-8">
-                                                                            <input class="form-control" id="campo_intelimotor_apiKey" name="intelimotor_apiKey"  type="text" value="<?php echo $intelimotor_apiKey ?>" <?php echo $esUsuarioMaster ? "" : "readonly" ?> />
+                                                                            <input class="form-control" id="campo_intelimotor_apiKey" name="intelimotor_apiKey" <?php echo $esUsuarioMaster ? "" : "readonly" ?> type="text" value="<?php echo $intelimotor_apiKey ?>" />
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -677,7 +744,7 @@ if(move_uploaded_file($archivo["tmp_name"], $archivoDestino)) {
                                                                     <div class="row mb-12">
                                                                         <label class="form-label col-md-4" for="campo_intelimotor_apiSecret">Token de integración con Intelimotor (Apisecret)</label>
                                                                         <div class="col-md-8">
-                                                                            <input class="form-control" id="campo_intelimotor_apiSecret" name="intelimotor_apiSecret"  type="text" value="<?php echo $intelimotor_apiSecret ?>"  <?php echo $esUsuarioMaster ? "" : "readonly" ?> />
+                                                                            <input class="form-control" id="campo_intelimotor_apiSecret" name="intelimotor_apiSecret" <?php echo $esUsuarioMaster ? "" : "readonly" ?> type="text" value="<?php echo $intelimotor_apiSecret ?>" />
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -962,6 +1029,19 @@ if(move_uploaded_file($archivo["tmp_name"], $archivoDestino)) {
                                                                         <label class="form-label col-md-4" for="campo_youtube">Youtube </label>
                                                                         <div class="col-md-8">
                                                                             <input class="form-control" id="campo_youtube" name="youtube" type="text" value="<?php echo $youtube ?>" />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-md-4 col-sm-6 col-xs-12 mb-20">
+                                                            <div class="row">
+                                                                <div class="col-12">
+                                                                    <div class="row mb-12">
+                                                                        <label class="form-label col-md-4" for="campo_youtube">Siguiente consecutivo DV </label>
+                                                                        <div class="col-md-8">
+                                                                            <input class="form-control" id="campo_consecutivoDelegacionVirtual" name="consecutivoDelegacionVirtual" type="number" value="<?php echo $consecutivoDelegacionVirtual ?>" />
                                                                         </div>
                                                                     </div>
                                                                 </div>
