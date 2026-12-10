@@ -1,32 +1,34 @@
-<?php 
+<?php
+    header("Access-Control-Allow-Origin: *");
 
-try {
-    $intelimotor_apiKey = "89e42108c0292fdab98c7725d557ac5ac7b031c7dbfd5e4a8fc957f6c576e40a";
-    $intelimotor_apiSecret = "df7d14926120badf19783f88b4b453cb37b681fbcbc8717a1df0f1c6e9b5aeb5";
+    include("../comunes/funciones.php");
 
-   $curl = curl_init();
-   curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
-   curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+    // Inicializa variable de salida
 
-curl_setopt_array($curl, array(
-  CURLOPT_URL => 'https://app.intelimotor.com/api/brands?apiKey=' . $intelimotor_apiKey . '&apiSecret=' . $intelimotor_apiSecret . '&getAll=true/',
-  CURLOPT_RETURNTRANSFER => true,
-  CURLOPT_ENCODING => '',
-  CURLOPT_MAXREDIRS => 10,
-  CURLOPT_TIMEOUT => 0,
-  CURLOPT_FOLLOWLOCATION => true,
-  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-  CURLOPT_CUSTOMREQUEST => 'GET',
-));
+    $resultado = "";
 
-$response = curl_exec($curl);
+    try {
 
+        // Obtiene conexion a base de datos
 
-curl_close($curl);
-echo $response;
-}catch (Exception $e) {
-    echo $e->getMessage();
-    echo "<br />";
-}
+        $conexion = obtenConexion();
 
+        // Consulta base de datos
+
+        $versiones_BD = consulta($conexion, "SELECT DISTINCT marca FROM version ORDER BY marca");
+
+        $resultado .= "<marcas>";
+
+        while ($version = obtenResultado($versiones_BD)) {
+            $resultado .= "<marca>";
+            $resultado .= "<nombre>" . trim($version["marca"]) . "</nombre>";
+            $resultado .= "</marca>";
+        }
+
+        $resultado .= "</marcas>";
+    } catch (Exception $e) {
+        $resultado = $e->getMessage();
+    }
+
+    echo $resultado;
 ?>

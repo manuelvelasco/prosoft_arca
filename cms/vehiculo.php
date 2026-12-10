@@ -374,6 +374,188 @@
                 }
             }//end of class|
 
+
+            // Inicializa valores vacios
+
+            $publicado = 0;
+            $destacado = 0;
+            $certificado = 0;
+            $descuentoEspecial = 0;
+            $tipo = "";
+            $marca = "";
+            $modelo = "";
+            $version = "";
+            $ano = "";
+            $color = "";
+            $precio = "";
+            $enganche = "";
+            $litros = "";
+            $combustible = "";
+            $transmision = "";
+            $puertas = "";
+            $asientos = "";
+            $bolsasAire = "";
+            $kilometraje = "";
+            $tipoFactura = "";
+            $numeroLlaves = 1;
+            $vidaUtilLlantas = "";
+            $facturaAgencia = 0;
+            $mantenimientosAgencia = 0;
+            $impuestosCorriente = 0;
+            $mantenimientosCorriente = 0;
+            $manosLibres = 0;
+            $descripcion = "";
+            $puntosDestacados = "";
+            $imagenPrincipal = "";
+            $video_titulo = "";
+            $video_resumen = "";
+            $video_detalle = "";
+            $video_url = "";
+            $video_vistaPrevia = "";
+            $video_publicado = 0;
+            $idSucursal = "";
+            $idConcesionario = 0;
+
+            //Si el usuario es operador se fuerza el concesionario
+            if ($esUsuarioOperador) {
+                $idConcesionario = $usuario_idConcesionario;
+            }
+
+            $colorInterior = "";
+            $direccion = "";
+            $tieneAireAcondicionado = 0;
+            $tieneAlarma = 0;
+            $tieneAlfombrillaLlantaRefaccion = 0;
+            $tieneAperturaRemotaCajuela = 0;
+            $tieneAsientoConductorAjusteAltura = 0;
+            $tieneAsientosElectricos = 0;
+            $tieneAsientosTraserosAbatibles = 0;
+            $tieneAsistenciaFrenado = 0;
+            $tieneBandejaLlantaRefaccion = 0;
+            $tieneBarraAntivuelco = 0;
+            $esBlindado = 0;
+            $tieneBluetooth = 0;
+            $tieneBolsaAireConductor = 0;
+            $tieneBolsaAirePasajero = 0;
+            $tieneBolsasAireLaterales = 0;
+            $tieneBolsasAireCortina = 0;
+            $tieneCabecerasAsientosTraseros = 0;
+            $tieneComputadoraAbordo = 0;
+            $tieneControlTemperatura = 0;
+            $tieneControlEstabilidad = 0;
+            $tieneControlLucesDelanteras = 0;
+            $tieneControlVolante = 0;
+            $tieneDefensasColorCarroceria = 0;
+            $tieneDesempanadorTrasero = 0;
+            $tieneEspejosElectricos = 0;
+            $tieneFarosNiebla = 0;
+            $tieneFrenosABS = 0;
+            $tieneGps = 0;
+            $esImportado = 0;
+            $tieneInmovilizador = 0;
+            $tieneLimpiaparabrisas = 0;
+            $tieneLlantaRefaccion = 0;
+            $tieneLucesNieblaDelanteras = 0;
+            $tieneLucesNieblaTraseras = 0;
+            $tieneLucesXenon = 0;
+            $tieneParachoques = 0;
+            $tienePilotoAutomatico = 0;
+            $tienePortavasos = 0;
+            $tieneQuemacocos = 0;
+            $tieneRadioAMFM = 0;
+            $tieneRecordatorioEncendidoLuces = 0;
+            $tieneReproductorCD = 0;
+            $tieneReproductorDVD = 0;
+            $tieneReproductorMP3 = 0;
+            $tieneRespadosTraseros = 0;
+            $tieneRinesAleacion = 0;
+            $tieneSegurosElectricosCentralizados = 0;
+            $tieneSensorLluvia = 0;
+            $tieneSensoresLuz = 0;
+            $tieneSensoresReversa = 0;
+            $tieneTapiceriaPiel = 0;
+            $tieneTarjetaSD = 0;
+            $tieneTerceraLuzFrenado = 0;
+            $unicoDueno = 0;
+            $tieneUsb = 0;
+            $tieneVidriosElectricos = 0;
+
+            $intelimotor_id = "";
+            $intelimotor_imported = "";
+            $intelimotor_kms = "";
+            $intelimotor_listPrice = "";
+            $intelimotor_title = "";
+            $intelimotor_brand = "";
+            $intelimotor_model = "";
+            $intelimotor_year = "";
+            $intelimotor_trim = "";
+            $intelimotor_transmission = "";
+            $intelimotor_doors = "";
+            $intelimotor_fuelType = "";
+            $intelimotor_steering = "";
+            $intelimotor_tractionControl = "";
+            $intelimotor_vehicleBodyType = "";
+            $intelimotor_engine = "";
+            $intelimotor_exteriorColor = "";
+            $intelimotor_interiorColor = "";
+            $intelimotor_hasAutopilot = "";
+            $intelimotor_hasLightOnReminder = "";
+            $intelimotor_hasOnboardComputer = "";
+            $intelimotor_hasRearFoldingSeat = "";
+            $intelimotor_hasSlidingRoof = "";
+            $intelimotor_hasXenonHeadlights = "";
+            $intelimotor_hasCoasters = "";
+            $intelimotor_hasClimateControl = "";
+            $intelimotor_hasAbsBrakes = "";
+            $intelimotor_hasAlarm = "";
+            $intelimotor_hasAlloyWheels = "";
+            $intelimotor_hasDriverAirbag = "";
+            $intelimotor_hasElectronicBrakeAssist = "";
+            $intelimotor_hasEngineInmovilizer = "";
+            $intelimotor_hasFogLight = "";
+            $intelimotor_hasFrontFoglights = "";
+            $intelimotor_hasPassengerAirbag = "";
+            $intelimotor_hasRainSensor = "";
+            $intelimotor_hasRearFoglights = "";
+            $intelimotor_hasRearWindowDefogger = "";
+            $intelimotor_hasRollBar = "";
+            $intelimotor_hasSideImpactAirbag = "";
+            $intelimotor_hasStabilityControl = "";
+            $intelimotor_hasSteeringWheelControl = "";
+            $intelimotor_hasThirdStop = "";
+            $intelimotor_hasCurtainAirbag = "";
+            $intelimotor_armored = "";
+            $intelimotor_hasAirConditioning = "";
+            $intelimotor_hasElectricMirrors = "";
+            $intelimotor_hasGps = "";
+            $intelimotor_hasHeadlightControl = "";
+            $intelimotor_hasHeadrestRearSeat = "";
+            $intelimotor_hasHeightAdjustableDriverSeat = "";
+            $intelimotor_hasLeatherUpholstery = "";
+            $intelimotor_hasLightSensor = "";
+            $intelimotor_hasPaintedBumper = "";
+            $intelimotor_hasParkingSensor = "";
+            $intelimotor_hasPowerWindows = "";
+            $intelimotor_hasRemoteTrunkRelease = "";
+            $intelimotor_hasElectricSeats = "";
+            $intelimotor_hasRearBackrest = "";
+            $intelimotor_hasCentralPowerDoorLocks = "";
+            $intelimotor_hasAmfmRadio = "";
+            $intelimotor_hasBluetooth = "";
+            $intelimotor_hasCdPlayer = "";
+            $intelimotor_hasDvd = "";
+            $intelimotor_hasMp3Player = "";
+            $intelimotor_hasSdCard = "";
+            $intelimotor_hasUsb = "";
+            $intelimotor_hasBullBar = "";
+            $intelimotor_hasSpareTyreSupport = "";
+            $intelimotor_hasTrayCover = "";
+            $intelimotor_hasTrayMat = "";
+            $intelimotor_hasWindscreenWiper = "";
+            $intelimotor_singleOwner = "";
+            $intelimotor_youtubeVideoUrl = "";
+            $intelimotor_picture = "";
+
             // Obtiene parametros de request
 
             $esSubmit = sanitiza($conexion, filter_input(INPUT_POST, "esSubmit"));
@@ -552,6 +734,11 @@
                 } else {
                     if ($version == "Otro" && !estaVacio($version_otro)) {
                          $version = $version_otro;
+
+                         try {
+                            consulta($conexion, "INSERT IGNORE INTO version (idMarca, marca, idModelo, modelo, idAno, ano, idVersion, version) VALUES ('" . $marca . "', '" . $marca . "', '" . $modelo . "', '" . $modelo . "', '" . $ano . "', '" . $ano . "', '" . $version . "', '" . $version . "')");
+                         } catch (Exception $exc) {
+                         }
                     }
  
                     if (estaVacio($id)) {
@@ -1993,186 +2180,6 @@
                     $intelimotor_picture = $vehiculo["intelimotor_picture"];
 
                     registraEvento("CMS : Consulta de vehículo | id = " . $id);
-                } else {
-
-                    $publicado = 0;
-                    $destacado = 0;
-                    $certificado = 0;
-                    $descuentoEspecial = 0;
-                    $tipo = "";
-                    $marca = "";
-                    $modelo = "";
-                    $version = "";
-                    $ano = "";
-                    $color = "";
-                    $precio = "";
-                    $enganche = "";
-                    $litros = "";
-                    $combustible = "";
-                    $transmision = "";
-                    $puertas = "";
-                    $asientos = "";
-                    $bolsasAire = "";
-                    $kilometraje = "";
-                    $tipoFactura = "";
-                    $numeroLlaves = 1;
-                    $vidaUtilLlantas = "";
-                    $facturaAgencia = 0;
-                    $mantenimientosAgencia = 0;
-                    $impuestosCorriente = 0;
-                    $mantenimientosCorriente = 0;
-                    $manosLibres = 0;
-                    $descripcion = "";
-                    $puntosDestacados = "";
-                    $imagenPrincipal = "";
-                    $video_titulo = "";
-                    $video_resumen = "";
-                    $video_detalle = "";
-                    $video_url = "";
-                    $video_vistaPrevia = "";
-                    $video_publicado = 0;
-                    $idSucursal = "";
-                    $idConcesionario = 0;
-
-                    //Si el usuario es operador se fuerza el concesionario
-                    if ($esUsuarioOperador) {
-                        $idConcesionario = $usuario_idConcesionario;
-                    }
-
-                    $colorInterior = "";
-                    $direccion = "";
-                    $tieneAireAcondicionado = 0;
-                    $tieneAlarma = 0;
-                    $tieneAlfombrillaLlantaRefaccion = 0;
-                    $tieneAperturaRemotaCajuela = 0;
-                    $tieneAsientoConductorAjusteAltura = 0;
-                    $tieneAsientosElectricos = 0;
-                    $tieneAsientosTraserosAbatibles = 0;
-                    $tieneAsistenciaFrenado = 0;
-                    $tieneBandejaLlantaRefaccion = 0;
-                    $tieneBarraAntivuelco = 0;
-                    $esBlindado = 0;
-                    $tieneBluetooth = 0;
-                    $tieneBolsaAireConductor = 0;
-                    $tieneBolsaAirePasajero = 0;
-                    $tieneBolsasAireLaterales = 0;
-                    $tieneBolsasAireCortina = 0;
-                    $tieneCabecerasAsientosTraseros = 0;
-                    $tieneComputadoraAbordo = 0;
-                    $tieneControlTemperatura = 0;
-                    $tieneControlEstabilidad = 0;
-                    $tieneControlLucesDelanteras = 0;
-                    $tieneControlVolante = 0;
-                    $tieneDefensasColorCarroceria = 0;
-                    $tieneDesempanadorTrasero = 0;
-                    $tieneEspejosElectricos = 0;
-                    $tieneFarosNiebla = 0;
-                    $tieneFrenosABS = 0;
-                    $tieneGps = 0;
-                    $esImportado = 0;
-                    $tieneInmovilizador = 0;
-                    $tieneLimpiaparabrisas = 0;
-                    $tieneLlantaRefaccion = 0;
-                    $tieneLucesNieblaDelanteras = 0;
-                    $tieneLucesNieblaTraseras = 0;
-                    $tieneLucesXenon = 0;
-                    $tieneParachoques = 0;
-                    $tienePilotoAutomatico = 0;
-                    $tienePortavasos = 0;
-                    $tieneQuemacocos = 0;
-                    $tieneRadioAMFM = 0;
-                    $tieneRecordatorioEncendidoLuces = 0;
-                    $tieneReproductorCD = 0;
-                    $tieneReproductorDVD = 0;
-                    $tieneReproductorMP3 = 0;
-                    $tieneRespadosTraseros = 0;
-                    $tieneRinesAleacion = 0;
-                    $tieneSegurosElectricosCentralizados = 0;
-                    $tieneSensorLluvia = 0;
-                    $tieneSensoresLuz = 0;
-                    $tieneSensoresReversa = 0;
-                    $tieneTapiceriaPiel = 0;
-                    $tieneTarjetaSD = 0;
-                    $tieneTerceraLuzFrenado = 0;
-                    $unicoDueno = 0;
-                    $tieneUsb = 0;
-                    $tieneVidriosElectricos = 0;
-
-                    $intelimotor_id = "";
-                    $intelimotor_imported = "";
-                    $intelimotor_kms = "";
-                    $intelimotor_listPrice = "";
-                    $intelimotor_title = "";
-                    $intelimotor_brand = "";
-                    $intelimotor_model = "";
-                    $intelimotor_year = "";
-                    $intelimotor_trim = "";
-                    $intelimotor_transmission = "";
-                    $intelimotor_doors = "";
-                    $intelimotor_fuelType = "";
-                    $intelimotor_steering = "";
-                    $intelimotor_tractionControl = "";
-                    $intelimotor_vehicleBodyType = "";
-                    $intelimotor_engine = "";
-                    $intelimotor_exteriorColor = "";
-                    $intelimotor_interiorColor = "";
-                    $intelimotor_hasAutopilot = "";
-                    $intelimotor_hasLightOnReminder = "";
-                    $intelimotor_hasOnboardComputer = "";
-                    $intelimotor_hasRearFoldingSeat = "";
-                    $intelimotor_hasSlidingRoof = "";
-                    $intelimotor_hasXenonHeadlights = "";
-                    $intelimotor_hasCoasters = "";
-                    $intelimotor_hasClimateControl = "";
-                    $intelimotor_hasAbsBrakes = "";
-                    $intelimotor_hasAlarm = "";
-                    $intelimotor_hasAlloyWheels = "";
-                    $intelimotor_hasDriverAirbag = "";
-                    $intelimotor_hasElectronicBrakeAssist = "";
-                    $intelimotor_hasEngineInmovilizer = "";
-                    $intelimotor_hasFogLight = "";
-                    $intelimotor_hasFrontFoglights = "";
-                    $intelimotor_hasPassengerAirbag = "";
-                    $intelimotor_hasRainSensor = "";
-                    $intelimotor_hasRearFoglights = "";
-                    $intelimotor_hasRearWindowDefogger = "";
-                    $intelimotor_hasRollBar = "";
-                    $intelimotor_hasSideImpactAirbag = "";
-                    $intelimotor_hasStabilityControl = "";
-                    $intelimotor_hasSteeringWheelControl = "";
-                    $intelimotor_hasThirdStop = "";
-                    $intelimotor_hasCurtainAirbag = "";
-                    $intelimotor_armored = "";
-                    $intelimotor_hasAirConditioning = "";
-                    $intelimotor_hasElectricMirrors = "";
-                    $intelimotor_hasGps = "";
-                    $intelimotor_hasHeadlightControl = "";
-                    $intelimotor_hasHeadrestRearSeat = "";
-                    $intelimotor_hasHeightAdjustableDriverSeat = "";
-                    $intelimotor_hasLeatherUpholstery = "";
-                    $intelimotor_hasLightSensor = "";
-                    $intelimotor_hasPaintedBumper = "";
-                    $intelimotor_hasParkingSensor = "";
-                    $intelimotor_hasPowerWindows = "";
-                    $intelimotor_hasRemoteTrunkRelease = "";
-                    $intelimotor_hasElectricSeats = "";
-                    $intelimotor_hasRearBackrest = "";
-                    $intelimotor_hasCentralPowerDoorLocks = "";
-                    $intelimotor_hasAmfmRadio = "";
-                    $intelimotor_hasBluetooth = "";
-                    $intelimotor_hasCdPlayer = "";
-                    $intelimotor_hasDvd = "";
-                    $intelimotor_hasMp3Player = "";
-                    $intelimotor_hasSdCard = "";
-                    $intelimotor_hasUsb = "";
-                    $intelimotor_hasBullBar = "";
-                    $intelimotor_hasSpareTyreSupport = "";
-                    $intelimotor_hasTrayCover = "";
-                    $intelimotor_hasTrayMat = "";
-                    $intelimotor_hasWindscreenWiper = "";
-                    $intelimotor_singleOwner = "";
-                    $intelimotor_youtubeVideoUrl = "";
-                    $intelimotor_picture = "";
                 }
             }
 
@@ -2485,7 +2492,7 @@
                                                                 <div class="row mb-12">
                                                                     <label class="form-label col-md-4" for="campo_colorInterior">Describa versión <span class="txt-danger ml-10">*</span></label>
                                                                     <div class="col-md-8">
-                                                                        <input class="form-control" id="campo_version_otro" name="version_otro" type="text" />
+                                                                        <input class="form-control" id="campo_version_otro" name="version_otro" type="text" value="<?php echo $version_otro ?>" />
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -5194,85 +5201,64 @@
                 
             });
 
+
             function cargaMarcas(){
                 $.ajax({
                     url: "socialware/php/ajax/cargaMarcas.php",
                     type: "post"
                 }).done(function (resultado, textStatus, jqXHR) {
-                    var contenido = "";
+                    var marca = '<?php echo $marca ?>' ;
 
-                    var marca = '<?php echo $marca; ?>' ;
+                    $(resultado).find("marca").each(function (index) {
+                        var nombre = $(this).find("nombre").text();
 
-                    var json = jQuery.parseJSON(resultado);
-                    $.each(json.data,function(i,nodo){
-                        if(marca == nodo.name){
-                            contenido += "<option value='" + nodo.name + "' data-id='" + nodo.id + "' selected>" + nodo.name + "</option>";
-                        }else{
-                            contenido += "<option value='" + nodo.name + "' data-id='" + nodo.id + "'>" + nodo.name + "</option>";
-                        }
+                        $("#select_marca").append("<option " + (nombre == marca ? "selected" : "") + " value='" + nombre + "'>" + nombre + "</option>");
                     });
 
-                    $("#select_marca").append(contenido);
                     cargaModelos();
                 });
             }
 
+
             function cargaModelos(){
-                var idMarca = $("#select_marca option:selected").attr("data-id");
+                $("#select_modelo").html("");
+
+                var marca = $("#select_marca option:selected").val();
+
                 $.ajax({
-                    url: "socialware/php/ajax/cargaModelos.php?marca=" + idMarca,
+                    url: "socialware/php/ajax/cargaModelos.php?marca=" + marca,
                     type: "post"
                 }).done(function (resultado, textStatus, jqXHR) {
-                    var contenido = "";
+                    var modelo = '<?php echo $modelo ?>' ;
 
-                    var modelo = '<?php echo $modelo; ?>' ;
+                    $(resultado).find("modelo").each(function (index) {
+                        var nombre = $(this).find("nombre").text();
 
-                    var json = jQuery.parseJSON(resultado);
-                    $.each(json.data,function(i,nodo){
-                        if(modelo == nodo.name){
-                            contenido += "<option value='" + nodo.name + "' data-id='" + nodo.id + "' selected>" + nodo.name + "</option>";
-                        }else{
-                            contenido += "<option value='" + nodo.name + "' data-id='" + nodo.id + "'>" + nodo.name + "</option>";
-                        }
+                        $("#select_modelo").append("<option " + (nombre == modelo ? "selected" : "") + " value='" + nombre + "'>" + nombre + "</option>");
                     });
 
-                    $("#select_modelo").html("");
-                    $("#select_ano").html("");
-                    $("#select_version").html("");
-
-                    $("#select_modelo").append(contenido);
                     cargaAnos();
                 });
             }
 
 
             function cargaAnos(){
-                var idMarca = $("#select_marca option:selected").attr("data-id");
-                var marca = $("#select_marca option:selected").val();
+                $("#select_ano").html("");
 
-                var idModelo = $("#select_modelo option:selected").attr("data-id");
+                var marca = $("#select_marca option:selected").val();
                 var modelo = $("#select_modelo option:selected").val();
 
                 $.ajax({
-                    url: "socialware/php/ajax/cargaAnos.php?idMarca=" + idMarca + "&marca=" + marca + "&idModelo=" + idModelo + "&modelo=" + modelo,
+                    url: "socialware/php/ajax/cargaAnos.php?marca=" + marca + "&modelo=" + modelo,
                     type: "post"
                 }).done(function (resultado, textStatus, jqXHR) {
-                    var contenido = "";
+                    var ano = '<?php echo $ano ?>' ;
 
-                    var ano = '<?php echo $ano; ?>' ;
+                    $(resultado).find("ano").each(function (index) {
+                        var nombre = $(this).find("nombre").text();
 
-                    var json = jQuery.parseJSON(resultado);
-
-                    $.each(json.data,function(i,nodo) {
-                        if (ano == nodo.name) {
-                            contenido += "<option value='" + nodo.name + "' data-id='" + nodo.id + "' selected>" + nodo.name + "</option>";
-                        } else {
-                            contenido += "<option value='" + nodo.name + "' data-id='" + nodo.id + "'>" + nodo.name + "</option>";
-                        }
+                        $("#select_ano").append("<option " + (nombre == ano ? "selected" : "") + " value='" + nombre + "'>" + nombre + "</option>");
                     });
-
-                    $("#select_ano").html(contenido);
-                    $("#select_version").html("");
 
                     cargaVersiones();
                 });
@@ -5280,39 +5266,29 @@
 
 
             function cargaVersiones(){
-                var idMarca = $("#select_marca option:selected").attr("data-id");
+                $("#select_version").html("");
+
                 var marca = $("#select_marca option:selected").val();
-
-                var idModelo = $("#select_modelo option:selected").attr("data-id");
                 var modelo = $("#select_modelo option:selected").val();
-
-                var idAno = $("#select_ano option:selected").attr("data-id");
                 var ano = $("#select_ano option:selected").val();
 
                 $.ajax({
-                    url: "socialware/php/ajax/cargaVersiones.php?idMarca=" + idMarca + "&marca=" + marca + "&idModelo=" + idModelo + "&modelo=" + modelo + "&idAno=" + idAno + "&ano=" + ano,
+                    url: "socialware/php/ajax/cargaVersiones.php?marca=" + marca + "&modelo=" + modelo + "&ano=" + ano,
                     type: "post"
                 }).done(function (resultado, textStatus, jqXHR) {
-                    var contenido = "";
-
                     if (resultado.indexOf("error") == -1) {
-                        var version = '<?php echo $version; ?>' ;
+                        var version = '<?php echo $version ?>' ;
 
-                        var json = jQuery.parseJSON(resultado);
+                        $(resultado).find("version").each(function (index) {
+                            var nombre = $(this).find("nombre").text();
 
-                        $.each(json.data, function(i, nodo) {
-                            if (version == nodo.name) {
-                                contenido += "<option value='" + nodo.name + "' data-id='" + nodo.id + "' selected>" + nodo.name + "</option>";
-                            } else {
-                                contenido += "<option value='" + nodo.name + "' data-id='" + nodo.id + "'>" + nodo.name + "</option>";
-                            }
+                            $("#select_version").append("<option " + (nombre == version ? "selected" : "") + " value='" + nombre + "'>" + nombre + "</option>");
                         });
                     }
 
-                    contenido += "<option " + (version == "Otro" ? "selected" : "") + " value='Otro' data-id=''>Otro</option>";
+                    $("#select_version").append("<option " + (version == "Otro" ? "selected" : "") + " value='Otro'>Otro</option>");
 
-                    $("#select_version").html(contenido);
-                    $("#select_version").change();
+                    $("#select_version").trigger("change");
                 });
             }
 

@@ -493,7 +493,7 @@
 
                                 $mensaje = "ok - El tramite ha sido registrado";
 
-                                $accion = "";
+$accion = "";
 
                                 registraEvento("CMS : Alta de trámite | id = " . $id);
                             }
@@ -502,8 +502,10 @@
 
                         // Es actualizacion
 
-                        if (estaVacio($folioARCA)) {
-                            $mensaje .= "Proporcione el Folio ARCA";
+                        /*if (estaVacio($accion)) {
+                            $mensaje .= "Ha ocurrido un error al editar su trámite, por favor inténtelo de nuevo.";
+                        } else*/ if (estaVacio($folioARCA)) {
+                            $mensaje .= "Proporcione el Folio ARCA.";
                         } else {
                             if (isset($_FILES["archivo_comprobantePago"]) && $_FILES["archivo_comprobantePago"]["size"] > 0) {
                                 try {
@@ -561,7 +563,11 @@
                                     $archivo_comprobanteE6 = $tramite["archivo_comprobanteE6"];
                                     $archivo_comprobanteBiometricos = $tramite["archivo_comprobanteBiometricos"];
 
+$rutaLog = "/home/1678977.cloudwaysapps.com/zxkxdcbsvk/public_html/cms/error.log";
+error_log("\n\n[" . date("Y-m-d H:i:s") . "]", 3, $rutaLog);
+error_log("\n" . "SELECT * FROM usuario WHERE id = " . $idUsuario, 3, $rutaLog);
                                     $usuarioCapturo_BD = consulta($conexion, "SELECT * FROM usuario WHERE id = " . $idUsuario);
+error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                                     $usuarioCapturo = obtenResultado($usuarioCapturo_BD);
 
                                     // Envia correo de notificacion
@@ -862,7 +868,7 @@
                                     . ", idMensajero = " . $idMensajero
                                     . ", folioARCA = '" . $folioARCA . "'"
                                     . ", folioICV = '" . $folioICV . "'"
-                                    . ", status = '" . $accion . "'"
+. ", status = '" . $accion . "'"
                                     . ", vehiculo_marca = '" . $vehiculo_marca . "'"
                                     . ", vehiculo_modelo = '" . $vehiculo_modelo . "'"
                                     . ", vehiculo_ano = '" . $vehiculo_ano . "'"
@@ -3051,21 +3057,13 @@
                     url: "socialware/php/ajax/cargaMarcas.php",
                     type: "post"
                 }).done(function (resultado, textStatus, jqXHR) {
-                    var contenido = "";
+                    var marca = '<?php echo $vehiculo_marca ?>' ;
 
-                    var marca = '<?php echo $vehiculo_marca; ?>' ;
+                    $(resultado).find("marca").each(function (index) {
+                        var nombre = $(this).find("nombre").text();
 
-                    var json = jQuery.parseJSON(resultado);
-
-                    $.each(json.data,function(i,nodo) {
-                        if (marca == nodo.name) {
-                            contenido += "<option value='" + nodo.name + "' data-id='" + nodo.id + "' selected>" + nodo.name + "</option>";
-                        } else {
-                            contenido += "<option value='" + nodo.name + "' data-id='" + nodo.id + "'>" + nodo.name + "</option>";
-                        }
+                        $("#campo_vehiculo_marca").append("<option " + (nombre == marca ? "selected" : "") + " value='" + nombre + "'>" + nombre + "</option>");
                     });
-
-                    $("#campo_vehiculo_marca").append(contenido);
 
                     cargaModelos();
                 });
@@ -3073,30 +3071,21 @@
 
 
             function cargaModelos() {
-                var idMarca = $("#campo_vehiculo_marca option:selected").attr("data-id");
+                $("#campo_vehiculo_modelo").html("");
+
+                var marca = $("#campo_vehiculo_marca option:selected").val();
 
                 $.ajax({
-                    url: "socialware/php/ajax/cargaModelos.php?marca=" + idMarca,
+                    url: "socialware/php/ajax/cargaModelos.php?marca=" + marca,
                     type: "post"
                 }).done(function (resultado, textStatus, jqXHR) {
-                    var contenido = "";
+                    var modelo = '<?php echo $vehiculo_modelo ?>' ;
 
-                    var modelo = '<?php echo $vehiculo_modelo; ?>' ;
+                    $(resultado).find("modelo").each(function (index) {
+                        var nombre = $(this).find("nombre").text();
 
-                    var json = jQuery.parseJSON(resultado);
-
-                    $.each(json.data,function(i,nodo) {
-                        if (modelo == nodo.name) {
-                            contenido += "<option value='" + nodo.name + "' data-id='" + nodo.id + "' selected>" + nodo.name + "</option>";
-                        } else {
-                            contenido += "<option value='" + nodo.name + "' data-id='" + nodo.id + "'>" + nodo.name + "</option>";
-                        }
+                        $("#campo_vehiculo_modelo").append("<option " + (nombre == modelo ? "selected" : "") + " value='" + nombre + "'>" + nombre + "</option>");
                     });
-
-                    $("#campo_vehiculo_modelo").html("");
-                    $("#campo_vehiculo_modelo").append(contenido);
-
-                    $("#campo_vehiculo_ano").html("");
 
                     cargaAnos();
                 });
@@ -3104,32 +3093,22 @@
 
 
             function cargaAnos() {
-                var idMarca = $("#campo_vehiculo_marca option:selected").attr("data-id");
-                var marca = $("#campo_vehiculo_marca option:selected").val();
+                $("#campo_vehiculo_ano").html("");
 
-                var idModelo = $("#campo_vehiculo_modelo option:selected").attr("data-id");
+                var marca = $("#campo_vehiculo_marca option:selected").val();
                 var modelo = $("#campo_vehiculo_modelo option:selected").val();
 
                 $.ajax({
-                    url: "socialware/php/ajax/cargaAnos.php?idMarca=" + idMarca + "&marca=" + marca + "&idModelo=" + idModelo + "&modelo=" + modelo,
+                    url: "socialware/php/ajax/cargaAnos.php?marca=" + marca + "&modelo=" + modelo,
                     type: "post"
                 }).done(function (resultado, textStatus, jqXHR) {
-                    var contenido = "";
+                    var ano = '<?php echo $vehiculo_ano ?>' ;
 
-                    var ano = '<?php echo $vehiculo_ano; ?>' ;
+                    $(resultado).find("ano").each(function (index) {
+                        var nombre = $(this).find("nombre").text();
 
-                    var json = jQuery.parseJSON(resultado);
-
-                    $.each(json.data,function(i,nodo) {
-                        if (ano == nodo.name) {
-                            contenido += "<option value='" + nodo.name + "' data-id='" + nodo.id + "' selected>" + nodo.name + "</option>";
-                        } else {
-                            contenido += "<option value='" + nodo.name + "' data-id='" + nodo.id + "'>" + nodo.name + "</option>";
-                        }
+                        $("#campo_vehiculo_ano").append("<option " + (nombre == ano ? "selected" : "") + " value='" + nombre + "'>" + nombre + "</option>");
                     });
-
-                    $("#campo_vehiculo_ano").html("");
-                    $("#campo_vehiculo_ano").append(contenido);
 
                     $.LoadingOverlay("hide");
                 });
