@@ -1,23 +1,29 @@
 <?php
     $charset = "utf-8";
 
-    $constante_rutaVehiculos = "/home/1678977.cloudwaysapps.com/zxkxdcbsvk/public_html/vehiculos/";
+    //$modo = "Desarrollo";
+    $modo = "Produccion";
 
-    $constante_urlVehiculos = "https://seminuevosarca.com.mx/vehiculos/";
+    if ($modo == "Desarrollo") {
+        $rutaBase = "/Users/mvelasco/Socialware/Proyectos/Web/arca/";
+        $urlBase = "http://localhost/web/arca/";
+    } else {
+        $rutaBase = "/home/1678977.cloudwaysapps.com/zxkxdcbsvk/public_html/";
+        $urlBase = "https://seminuevosarca.com.mx/";
+    }
 
-    $constante_rutaConcesionarios = "/home/1678977.cloudwaysapps.com/zxkxdcbsvk/public_html/concesionarios/";
+    $constante_rutaConcesionarios = $rutaBase . "concesionarios/";
+    $constante_urlConcesionarios = $urlBase . "concesionarios/";
 
-    $constante_urlConcesionarios = "https://seminuevosarca.com.mx/concesionarios/";
+    $constante_rutaMensajeros = $rutaBase . "mensajeros/";
+    $constante_urlMensajeros = $urlBase . "mensajeros/";
 
-    $constante_rutaPosts = "/home/1678977.cloudwaysapps.com/zxkxdcbsvk/public_html/posts/";
+    $constante_rutaPosts = $rutaBase . "posts/";
+    $constante_urlPosts = $urlBase . "posts/";
 
-    $constante_urlPosts = "https://seminuevosarca.com.mx/posts/";
+    $constante_rutaTramites = $rutaBase . "tramites/";
+    $constante_urlTramites = $urlBase . "tramites/";
 
-    $constante_rutaMensajeros = "/home/1678977.cloudwaysapps.com/zxkxdcbsvk/public_html/mensajeros/";
-
-    $constante_urlMensajeros = "https://seminuevosarca.com.mx/mensajeros/";
-
-    $constante_rutaTramites = "/home/1678977.cloudwaysapps.com/zxkxdcbsvk/public_html/tramites/";
-
-    $constante_urlTramites = "https://seminuevosarca.com.mx/tramites/";
+    $constante_rutaVehiculos = $rutaBase . "vehiculos/";
+    $constante_urlVehiculos = $urlBase . "vehiculos/";
 ?>

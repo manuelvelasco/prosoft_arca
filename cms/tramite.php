@@ -868,7 +868,8 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                                     . ", idMensajero = " . $idMensajero
                                     . ", folioARCA = '" . $folioARCA . "'"
                                     . ", folioICV = '" . $folioICV . "'"
-. ", status = '" . $accion . "'"
+                                    . ", status = '" . $accion . "'"
+                                    . ", statusPrevioCancelacion = " . ($status == "Cancelación solicitada" ? "'" . $statusAnterior . "'" : "statusPrevioCancelacion")
                                     . ", vehiculo_marca = '" . $vehiculo_marca . "'"
                                     . ", vehiculo_modelo = '" . $vehiculo_modelo . "'"
                                     . ", vehiculo_ano = '" . $vehiculo_ano . "'"
@@ -1167,6 +1168,34 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                                                 , $numeroFactura);
 
                                             break;
+                                        case "Cancelación solicitada":
+                                            $correoNotificacion_BD = consulta($conexion, "SELECT * FROM parametro WHERE nombre = 'delegacionVirtual_generarTramite_correosARCA'");
+                                            $correoNotificacion = obtenResultado($correoNotificacion_BD)["valor"];
+
+                                            $titulo = "ARCA - " . $folioARCA . " - " . $concesionario["nombreComercial"] . " - " . trim($cliente_nombre . " " . $cliente_apellidoPaterno . " " . $cliente_apellidoMaterno) . " - ACTUALIZACION";
+
+                                            $archivoCorreo = $constante_rutaTramites . "/" . $id . "/" . $archivo_expediente;
+                                            $archivoAdjunto = $constante_urlTramites . "/" . $id . "/" . $archivo_expediente;
+
+                                            delegacionVirtual_enviaCorreo_cancelacionSolicitada_usuario(
+                                                $correoNotificacion
+                                                , $titulo
+                                                , $id
+                                                , $folioARCA
+                                                , $status
+                                                , $vehiculo_marca
+                                                , $vehiculo_modelo
+                                                , $vehiculo_ano
+                                                , $vehiculo_color
+                                                , $vehiculo_vin
+                                                , $cliente_nombre . " " . $cliente_apellidoPaterno . " " . $cliente_apellidoMaterno
+                                                , $cliente_correoElectronico
+                                                , $tipoTramite
+                                                , $tipoFactura
+                                                , $numeroFactura
+                                                , $archivoAdjunto);
+
+                                            break;
                                         case "Cancelado":
                                             $correoNotificar = $usuarioCapturo["correoElectronico"];
                                             $correoNotificarCopia = obtenResultado(consulta($conexion, "SELECT * FROM parametro WHERE nombre = 'delegacionVirtual_enviarTramiteICV_correosARCA'"))["valor"];
@@ -1194,10 +1223,12 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                                                 , $numeroFactura
                                                 , $archivoAdjunto);
 
-                                            if ($statusAnterior == "A la espera de respuesta de ICV"
-                                                || $statusAnterior == "Aprobado"
-                                                || $statusAnterior == "Aprobado con biométricos"
-                                                || $statusAnterior == "Actualización solicitada a ICV") {
+                                            $statusPrevioCancelacion = obtenResultado(consulta($conexion, "SELECT statusPrevioCancelacion FROM tramite WHERE id = " . $id))["statusPrevioCancelacion"];
+
+                                            if ($statusPrevioCancelacion == "A la espera de respuesta de ICV"
+                                                || $statusPrevioCancelacion == "Aprobado"
+                                                || $statusPrevioCancelacion == "Aprobado con biométricos"
+                                                || $statusPrevioCancelacion == "Actualización solicitada a ICV") {
 
                                                 $correoNotificar = obtenResultado(consulta($conexion, "SELECT * FROM parametro WHERE nombre = 'delegacionVirtual_enviarTramiteICV_correosICV'"))["valor"];
 
@@ -1398,6 +1429,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
             // Botones a habilitar
 
             $habilitar_boton_eliminar = false;
+            $habilitar_boton_cancelarTramite = false;
             $habilitar_boton_clonarTramite = false;
             $habilitar_boton_rechazado = false;
             $habilitar_boton_aprobado = false;
@@ -1409,7 +1441,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
             $habilitar_boton_guardarComprobantePago = false;
             $habilitar_boton_eliminarArchivoExpediente = false;
             $habilitar_boton_eliminarArchivoSolicitudICV = false;
-            $habilitar_boton_cancelarTramite = false;
+            $habilitar_boton_solicitarCancelacionTramite = false;
             $habilitar_boton_solicitarActualizacionFolio = false;
             $habilitar_boton_solicitarActualizacionICV = false;
 
@@ -1503,7 +1535,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                         if ($esUsuarioOperador && $usuario_permisoEditarDelegacionVirtual) {
                             $habilitar_boton_eliminarArchivoSolicitudICV = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                         } else if ($esUsuarioAdministrador && $usuario_permisoEditarDelegacionVirtual) {
@@ -1512,7 +1544,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
 
                             $habilitar_boton_eliminarArchivoSolicitudICV = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                             $habilitar_boton_enviarICV = true;
@@ -1523,7 +1555,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
 
                             $habilitar_boton_eliminarArchivoSolicitudICV = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                             $habilitar_boton_enviarICV = true;
@@ -1553,7 +1585,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
 
                             $habilitar_boton_eliminarArchivoSolicitudICV = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                             $habilitar_boton_reenviarARCA = true;
@@ -1561,7 +1593,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                             $habilitar_boton_eliminarArchivoSolicitudICV = true;
 
                             //$habilitar_boton_guardar = true;
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
                         } else if ($esUsuarioMaster) {
                             $habilitar_campo_idMensajero = true;
                             $habilitar_campo_comentariosConcesionario = true;
@@ -1583,7 +1615,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
 
                             $habilitar_boton_eliminarArchivoSolicitudICV = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                             $habilitar_boton_reenviarARCA = true;
@@ -1594,7 +1626,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                         if ($esUsuarioOperador && $usuario_permisoEditarDelegacionVirtual) {
                             $habilitar_boton_eliminarArchivoSolicitudICV = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                         } else if ($esUsuarioAdministrador && $usuario_permisoEditarDelegacionVirtual) {
@@ -1603,7 +1635,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
 
                             $habilitar_boton_eliminarArchivoSolicitudICV = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                             $habilitar_boton_enviarICV = true;
@@ -1614,7 +1646,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
 
                             $habilitar_boton_eliminarArchivoSolicitudICV = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                             $habilitar_boton_enviarICV = true;
@@ -1626,7 +1658,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                         if ($esUsuarioOperador && $usuario_permisoEditarDelegacionVirtual) {
                             $habilitar_boton_eliminarArchivoSolicitudICV = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                         } else if ($esUsuarioAdministrador && $usuario_permisoEditarDelegacionVirtual) {
@@ -1638,7 +1670,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                             $habilitar_boton_eliminarArchivoSolicitudICV = true;
                             $habilitar_campo_archivo_checklistE6 = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                             $habilitar_boton_rechazado = true;
@@ -1653,7 +1685,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                             $habilitar_boton_eliminarArchivoSolicitudICV = true;
                             $habilitar_campo_archivo_checklistE6 = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                             $habilitar_boton_rechazado = true;
@@ -1666,7 +1698,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                         if ($esUsuarioOperador && $usuario_permisoEditarDelegacionVirtual) {
                             $habilitar_campo_archivo_comprobantePago = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                             $habilitar_boton_guardarComprobantePago = true;
@@ -1674,14 +1706,14 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                         } else if ($esUsuarioAdministrador && $usuario_permisoEditarDelegacionVirtual) {
                             $habilitar_campo_archivo_comprobantePago = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                             $habilitar_boton_guardarComprobantePago = true;
                         } else if ($esUsuarioMaster) {
                             $habilitar_campo_archivo_comprobantePago = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                             $habilitar_boton_guardarComprobantePago = true;
@@ -1694,7 +1726,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                             //$habilitar_campo_archivo_comprobantePago = true;
                             $habilitar_campo_archivo_comprobanteBiometricos = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                             //$habilitar_boton_guardarComprobantePago = true;
@@ -1704,7 +1736,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                             //$habilitar_campo_archivo_comprobantePago = true;
                             //$habilitar_campo_archivo_comprobanteBiometricos = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                             //$habilitar_boton_guardarComprobantePago = true;
@@ -1713,7 +1745,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                             //$habilitar_campo_archivo_comprobantePago = true;
                             $habilitar_campo_archivo_comprobanteBiometricos = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                             //$habilitar_boton_guardarComprobantePago = true;
@@ -1745,7 +1777,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
 
                             //$habilitar_boton_eliminarArchivoSolicitudICV = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                             $habilitar_boton_reenviarARCA = true;
@@ -1755,7 +1787,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                             //$habilitar_boton_eliminarArchivoSolicitudICV = true;
 
                             //$habilitar_boton_guardar = true;
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
                         } else if ($esUsuarioMaster) {
                             $habilitar_campo_idMensajero = true;
                             $habilitar_campo_comentariosConcesionario = true;
@@ -1778,10 +1810,19 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
 
                             //$habilitar_boton_eliminarArchivoSolicitudICV = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             //$habilitar_boton_guardar = true;
                             $habilitar_boton_reenviarARCA = true;
+                        }
+
+                        break;
+                    case "Cancelación solicitada":
+                        if ($esUsuarioOperador && $usuario_permisoEditarDelegacionVirtual) {
+                        } else if ($esUsuarioAdministrador && $usuario_permisoEditarDelegacionVirtual) {
+                            $habilitar_boton_cancelarTramite = true;
+                        } else if ($esUsuarioMaster) {
+                            $habilitar_boton_cancelarTramite = true;
                         }
 
                         break;
@@ -1796,17 +1837,17 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                         break;
                     case "Actualización solicitada a ARCA":
                         if ($esUsuarioOperador && $usuario_permisoEditarDelegacionVirtual) {
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
                         } else if ($esUsuarioAdministrador && $usuario_permisoEditarDelegacionVirtual) {
                             $habilitar_campo_comentariosARCA = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             $habilitar_boton_solicitarActualizacionICV = true;
                         } else if ($esUsuarioMaster) {
                             $habilitar_campo_comentariosARCA = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             $habilitar_boton_solicitarActualizacionICV = true;
                         }
@@ -1814,7 +1855,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                         break;
                     case "Actualización solicitada a ICV":
                         if ($esUsuarioOperador && $usuario_permisoEditarDelegacionVirtual) {
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
                         } else if ($esUsuarioAdministrador && $usuario_permisoEditarDelegacionVirtual) {
                             $habilitar_campo_folioICV = true;
                             $habilitar_campo_fechaRecepcionCorreoICV = true;
@@ -1823,7 +1864,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                             $habilitar_campo_archivo_solicitudICV = true;
                             $habilitar_boton_eliminarArchivoSolicitudICV = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             $habilitar_boton_aprobado = true;
                         } else if ($esUsuarioMaster) {
@@ -1834,7 +1875,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                             $habilitar_campo_archivo_solicitudICV = true;
                             $habilitar_boton_eliminarArchivoSolicitudICV = true;
 
-                            $habilitar_boton_cancelarTramite = true;
+                            $habilitar_boton_solicitarCancelacionTramite = true;
 
                             $habilitar_boton_aprobado = true;
                         }
@@ -2812,9 +2853,13 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                                                     <a class="btn btn-danger mb-3" href="javascript:eliminaTramite(<?php echo  $id ?>)" id="boton_eliminar">Eliminar</a>
                                                 <?php } ?>
 
+                                                <?php if ($habilitar_boton_solicitarCancelacionTramite) { ?>
+                                                    <a class="btn btn-default mb-3" href="javascript:;" id="boton_cancelarTramite" onclick="solicitarCancelacionTramite()" style="background-color: #432918; color: #fff !important">Solicitar cancelación de trámite</a>
+                                                <?php } ?>
+
                                                 <?php if ($habilitar_boton_cancelarTramite) { ?>
                                                     <a class="btn btn-default mb-3" href="javascript:;" id="boton_cancelarTramite" onclick="cancelarTramite()" style="background-color: #432918; color: #fff !important">Cancelar trámite</a>
-                                                <?php }?>
+                                                <?php } ?>
                                             </div>
                                         </div>
 
@@ -2831,6 +2876,8 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                                                 <a class="btn btn-default mb-3" href="javascript:;" onclick="reenviaCorreo('Aprobado')">Reenviar último correo</a>
                                             <?php } else if ($status == "Rechazado") { ?>
                                                 <a class="btn btn-default mb-3" href="javascript:;" onclick="reenviaCorreo('Rechazado')">Reenviar último correo</a>
+                                            <?php } else if ($status == "Cancelación solicitada") { ?>
+                                                <a class="btn btn-default mb-3" href="javascript:;" onclick="reenviaCorreo('Cancelación solicitada')">Reenviar último correo</a>
                                             <?php } else if ($status == "Cancelado") { ?>
                                                 <a class="btn btn-default mb-3" href="javascript:;" onclick="reenviaCorreo('Cancelado')">Reenviar último correo</a>
                                             <?php } else if ($status == "Actualización solicitada a ARCA") { ?>
@@ -3353,6 +3400,26 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
             }
 
 
+            function solicitarCancelacionTramite() {
+                //event.preventDefault();
+
+                if (confirm("¿Desea solicitar la cancelación de este trámite?")) {
+                    if (!validaArchivos()) {
+                        alert("Los archivos adjuntos deben pesar menos de 20 MB");
+
+                        return false;
+                    } else {
+                        $("#campo_accion").val("Cancelación solicitada");
+
+                        $("input").removeAttr("readonly");
+                        $("select").removeAttr("disabled");
+
+                        $('#formulario').submit();
+                    }
+                }
+            }
+
+
             function cancelarTramite() {
                 //event.preventDefault();
 
@@ -3528,6 +3595,8 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                     servicio = "delegacionVirtual_enviaCorreo_aprobado.php";
                 } else if (status == "Rechazado") {
                     servicio = "delegacionVirtual_enviaCorreo_rechazado.php";
+                } else if (status == "Cancelación solicitada") {
+                    servicio = "delegacionVirtual_enviaCorreo_cancelacionSolicitada.php";
                 } else if (status == "Cancelado") {
                     servicio = "delegacionVirtual_enviaCorreo_cancelado.php";
                 } else if (status == "Actualización solicitada a ARCA") {
