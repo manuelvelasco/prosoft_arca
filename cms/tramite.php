@@ -132,6 +132,7 @@
             $archivo_checklistE6 = "";
             $archivo_comprobanteE6 = "";
             $archivo_comprobanteBiometricos = "";
+            $correoElectronicoUsuarioCapturo = "";
 
             // Procesa el request
 
@@ -294,6 +295,7 @@
                         $idUsuarioCapturo = $tramite["idUsuario"];
                         $usuarioCapturo_BD = consulta($conexion, "SELECT * FROM usuario WHERE id = " . $idUsuarioCapturo);
                         $usuarioCapturo = obtenResultado($usuarioCapturo_BD);
+                        $correoElectronicoUsuarioCapturo = $usuarioCapturo["correoElectronico"];
                     }
                 } else {
                     if (estaVacio($id)) {
@@ -419,6 +421,7 @@
 
                                 $usuarioCapturo_BD = consulta($conexion, "SELECT * FROM usuario WHERE id = " . $idUsuario);
                                 $usuarioCapturo = obtenResultado($usuarioCapturo_BD);
+                                $correoElectronicoUsuarioCapturo = $usuarioCapturo["correoElectronico"];
 
                                 consulta($conexion, "INSERT INTO tramite_bitacora ("
                                         . "idTramite"
@@ -569,6 +572,7 @@ error_log("\n" . "SELECT * FROM usuario WHERE id = " . $idUsuario, 3, $rutaLog);
                                     $usuarioCapturo_BD = consulta($conexion, "SELECT * FROM usuario WHERE id = " . $idUsuario);
 error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                                     $usuarioCapturo = obtenResultado($usuarioCapturo_BD);
+                                    $correoElectronicoUsuarioCapturo = $usuarioCapturo["correoElectronico"];
 
                                     // Envia correo de notificacion
 
@@ -694,6 +698,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
 
                                     $usuarioCapturo_BD = consulta($conexion, "SELECT * FROM usuario WHERE id = " . $idUsuario);
                                     $usuarioCapturo = obtenResultado($usuarioCapturo_BD);
+                                    $correoElectronicoUsuarioCapturo = $usuarioCapturo["correoElectronico"];
 
                                     // Envia correo de notificacion
 
@@ -819,6 +824,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
 
                                     $usuarioCapturo_BD = consulta($conexion, "SELECT * FROM usuario WHERE id = " . $idUsuario);
                                     $usuarioCapturo = obtenResultado($usuarioCapturo_BD);
+                                    $correoElectronicoUsuarioCapturo = $usuarioCapturo["correoElectronico"];
 
                                     // Envia correo de notificacion
 
@@ -1020,6 +1026,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
 
                                     $usuarioCapturo_BD = consulta($conexion, "SELECT * FROM usuario WHERE id = " . $idUsuario);
                                     $usuarioCapturo = obtenResultado($usuarioCapturo_BD);
+                                    $correoElectronicoUsuarioCapturo = $usuarioCapturo["correoElectronico"];
 
                                     $correoNotificar = null;
                                     $correoNotificarCopia = null;
@@ -1380,6 +1387,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
 
                     $usuarioCapturo_BD = consulta($conexion, "SELECT * FROM usuario WHERE id = " . $idUsuario);
                     $usuarioCapturo = obtenResultado($usuarioCapturo_BD);
+                    $correoElectronicoUsuarioCapturo = $usuarioCapturo["correoElectronico"];
 
                     registraEvento("CMS : Consulta de trámite | id = " . $id);
                 } else {
@@ -2181,6 +2189,19 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                                                                             <label class="form-label col-md-4" for="campo_idUsuario">Usuario capturó <span class="text-danger">*</span></label>
                                                                             <div class="col-md-8">
                                                                                 <input class="form-control" id="campo_idUsuario" name="idUsuario" type="text" value="<?php echo $usuarioCapturo["nombre"]; ?>" readonly />
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 mb-10">
+                                                                <div class="row">
+                                                                    <div class="col-12">
+                                                                        <div class="row mb-12">
+                                                                            <label class="form-label col-md-4" for="campo_cliente_correoElectronico">Correo del usuario capturó</label>
+                                                                            <div class="col-md-8">
+                                                                                <input class="form-control" id="campo_correoElectronicoUsuarioCapturo" name="correoElectronicoUsuarioCapturo" readonly type="text" value="<?php echo $correoElectronicoUsuarioCapturo; ?>" />
                                                                             </div>
                                                                         </div>
                                                                     </div>
