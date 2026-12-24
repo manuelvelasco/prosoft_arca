@@ -5226,7 +5226,7 @@
                 var marca = $("#select_marca option:selected").val();
 
                 $.ajax({
-                    url: "socialware/php/ajax/cargaModelos.php?marca=" + marca,
+                    url: "socialware/php/ajax/cargaModelos.php?marca=" + encodeURIComponent(marca),
                     type: "post"
                 }).done(function (resultado, textStatus, jqXHR) {
                     var modelo = '<?php echo $modelo ?>' ;
@@ -5249,7 +5249,7 @@
                 var modelo = $("#select_modelo option:selected").val();
 
                 $.ajax({
-                    url: "socialware/php/ajax/cargaAnos.php?marca=" + marca + "&modelo=" + modelo,
+                    url: "socialware/php/ajax/cargaAnos.php?marca=" + encodeURIComponent(marca) + "&modelo=" + encodeURIComponent(modelo),
                     type: "post"
                 }).done(function (resultado, textStatus, jqXHR) {
                     var ano = '<?php echo $ano ?>' ;

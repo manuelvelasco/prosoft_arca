@@ -3144,7 +3144,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                 var marca = $("#campo_vehiculo_marca option:selected").val();
 
                 $.ajax({
-                    url: "socialware/php/ajax/cargaModelos.php?marca=" + marca,
+                    url: "socialware/php/ajax/cargaModelos.php?marca=" + encodeURIComponent(marca),
                     type: "post"
                 }).done(function (resultado, textStatus, jqXHR) {
                     var modelo = '<?php echo $vehiculo_modelo ?>' ;
@@ -3167,7 +3167,7 @@ error_log("\n" . cuentaResultados($usuarioCapturo_BD), 3, $rutaLog);
                 var modelo = $("#campo_vehiculo_modelo option:selected").val();
 
                 $.ajax({
-                    url: "socialware/php/ajax/cargaAnos.php?marca=" + marca + "&modelo=" + modelo,
+                    url: "socialware/php/ajax/cargaAnos.php?marca=" + encodeURIComponent(marca) + "&modelo=" + encodeURIComponent(modelo),
                     type: "post"
                 }).done(function (resultado, textStatus, jqXHR) {
                     var ano = '<?php echo $vehiculo_ano ?>' ;
